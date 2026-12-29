@@ -1,0 +1,18 @@
+<?php require 'config.php'; ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container narrow center">
+    <h1>Bloom</h1>
+    <p>Manage your tasks, set goals, and track your progress in one place.</p>
+    <a href="signup.php" class="btn">Get started</a>
+  </div>
+</body>
+</html>

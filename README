@@ -1,0 +1,97 @@
+# Bloom
+
+Application web de productivité : gérer ses tâches et ses objectifs et suivre sa progression.
+
+## Membres
+
+- Loujain Chaabane
+- Sara Abdallah
+- Ryma hammami
+
+2 SI Groupe 3
+
+## Technologies
+
+- **PHP 7.4 ou plus**, servi par **XAMPP / Apache** (sans framework applicatif)
+- **SQLite** (base de données dans le fichier `data.db`)
+- **HTML / CSS** (`style.css`, mise en page responsive avec grille CSS)
+
+## Lancer l'application (XAMPP)
+
+### Prérequis
+
+- **XAMPP** installé (PHP 7.4 ou plus, extension **SQLite3** activée par défaut)
+
+### Étapes
+
+1. Décompresser le projet et copier le dossier dans le dossier `htdocs` de XAMPP :
+
+   ```
+   C:\xampp\htdocs\projet
+   ```
+
+2. Ouvrir le **XAMPP Control Panel** et cliquer sur **Start** à côté d'**Apache** (MySQL n'est pas nécessaire).
+
+3. Ouvrir <http://localhost/projet/> dans le navigateur.
+
+La base de données et ses tables se créent automatiquement au premier lancement. Si le fichier `data.db` est supprimé, l'application en recrée un vide.
+
+### En cas de problème
+
+- **Page blanche ou erreur SQLite :** ouvrir `C:\xampp\php\php.ini`, vérifier que la ligne `extension=sqlite3` n'a pas de `;` devant, puis redémarrer Apache.
+- **Apache ne démarre pas :** le port 80 est peut-être utilisé par un autre programme (Skype, IIS). Changer le port d'Apache ou fermer ce programme.
+- **Les données ne s'enregistrent pas :** le dossier `bloom` et le fichier `data.db` doivent être accessibles en écriture.
+
+## Fonctionnalités
+
+- **Inscription / connexion** : un seul formulaire (nom, date de naissance, mot de passe). Si le compte existe, l'utilisateur est connecté, sinon il est créé. Les mots de passe sont chiffrés (`password_hash`).
+- **Liste de tâches** : ajouter, cocher / décocher, supprimer.
+- **Objectifs** : ajouter avec une date limite facultative, terminer / annuler, supprimer.
+- **Progression** : pourcentage et barre de tâches terminées.
+- **Contact** : formulaire d'envoi de message, enregistré dans la base.
+- **Déconnexion** depuis le tableau de bord.
+- Chaque utilisateur ne voit que ses propres données.
+
+## Pages
+
+| Page | Rôle |
+|---|---|
+| `index.php` | Accueil |
+| `signup.php` | Inscription et connexion |
+| `dashboard.php` | Menu principal |
+| `todo.php` | Liste de tâches |
+| `goals.php` | Objectifs |
+| `progress.php` | Progression |
+| `contact.php` | Formulaire de contact |
+
+## Organisation du projet
+
+```
+.
+├── config.php      session, connexion à la base, requêtes, protection des pages
+├── index.php
+├── signup.php
+├── dashboard.php
+├── todo.php
+├── goals.php
+├── progress.php
+├── contact.php
+├── style.css       style commun à toutes les pages
+├── data.db         base de données SQLite
+├── docs/           croquis des pages et répartition des tâches
+└── README.md
+```
+
+## Base de données
+
+Quatre tables : `users`, `tasks`, `goals`, `contacts`.
+
+## Tester l'application
+
+- [ ] L'application se lance avec XAMPP en suivant les étapes ci-dessus
+- [ ] Toutes les pages s'ouvrent depuis le menu
+- [ ] Chaque bouton fait l'action attendue
+- [ ] Chaque lien fonctionne
+- [ ] Les formulaires refusent les champs vides ou incorrects
+- [ ] L'affichage est correct sur téléphone (F12, icône mobile)
+- [ ] Aucune erreur dans la console (F12)cune erreur dans la console (F12)
